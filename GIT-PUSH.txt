@@ -1,0 +1,30 @@
+Git upload guide (when "git" command fails in terminal)
+
+=== Cause ===
+Git IS installed (C:\Program Files\Git) but Cursor terminal PATH may not include it.
+Same issue as npm before.
+
+=== Quick fix: use .\git.cmd instead of git ===
+
+cd C:\Users\User\chatgame
+
+.\git.cmd init
+.\git.cmd add .
+.\git.cmd commit -m "Initial commit"
+
+.\git.cmd branch -M main
+.\git.cmd remote add origin https://github.com/YOUR_USER/chatgame.git
+.\git.cmd push -u origin main
+
+Replace YOUR_USER with your GitHub username.
+
+=== Or full path ===
+
+& "C:\Program Files\Git\cmd\git.exe" --version
+
+=== Permanent fix ===
+1. Run setup-git-path.cmd (double-click)
+2. Restart Cursor completely
+3. New terminal: git --version
+
+.vscode/settings.json also prepends Git path for this project.
